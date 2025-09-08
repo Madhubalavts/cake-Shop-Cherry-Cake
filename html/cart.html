@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/index.css">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    Welcome To Our Shop. Kindly Note, Currently We Delivery To All Location!. Thank You For Your Love And Support.
+  </div>
+
+  <header>
+    <!-- Logo -->
+    <div class="logo">
+      <img src="../cake-shop/logo.png" alt="Logo">
+    </div>
+
+    <!-- Hamburger for mobile -->
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+      ☰
+    </button>
+
+    <!-- Navigation -->
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">PRODUCTS</a></li>
+        <li><a href="about.html">ABOUT US</a></li>
+        <li><a href="cake.html">SPECIAL CAKES</a></li>
+        <li><a href="snacks.html">SNACKS</a></li>
+        <li><a href="contact.html">CONTACT US</a></li>
+      </ul>
+    </nav>
+
+    <!-- Search + Icons -->
+    <div class="search-box">
+      <input type="text" placeholder="Search">
+      <div class="icons">
+        <a href="login.html"><i class="fa-solid fa-user"></i></a>
+        <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+      </div>
+    </div>
+  </header><hr>
+
+  <div class="cart-container">
+    <div class="cart-header">
+      <h2>Shopping Cart</h2>
+      <span class="remove-all" onclick="removeAll()">Remove All</span>
+    </div>
+
+    <!-- Item 1 -->
+    <div class="cart-item">
+      <img src="../cake-shop/CAKE F5.jpg" alt="White Forest Cake">
+      <div class="item-info">
+        <h4>White Forest Cake</h4>
+        <div class="quantity-control">
+          <button onclick="changeQty(this, -1)">-</button>
+          <span class="qty">1</span>
+          <button onclick="changeQty(this, 1)">+</button>
+        </div>
+      </div>
+      <div class="item-actions">
+        <p>Rs.800</p>
+        <span class="remove" onclick="removeItem(this)">Remove</span>
+        <button class="btnc">Buy Now</button>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="cart-item">
+      <img src="../cake-shop/bd cake2.jpg" alt="Blueberry Cake">
+      <div class="item-info">
+        <h4>Blueberry Cake</h4>
+        <div class="quantity-control">
+          <button onclick="changeQty(this, -1)">-</button>
+          <span class="qty">1</span>
+          <button onclick="changeQty(this, 1)">+</button>
+        </div>
+      </div>
+      <div class="item-actions">
+        <p>Rs.800</p>
+        <span class="remove" onclick="removeItem(this)">Remove</span>
+        <button class="btnc">Buy Now</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="cart-footer">
+      <div class="subtotal">Sub-Total: Rs.<span id="subtotal">1600</span></div>
+      <div class="footer-buttons">
+        <button class="btnc btn-secondary">Continue Shopping</button>
+        <button class="btnc">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      
+      <!-- Logo -->
+      <div class="footer-logo">
+        <img src="../cake-shop/logo.png" alt="Cherry Cake Logo">
+      </div>
+
+      <!-- Online Shopping -->
+      <div class="footer-column">
+        <h4>ONLINE SHOPPING</h4>
+        <ul>
+          <li>Home</li>
+          <li>Products</li>
+          <li>About Us</li>
+          <li>Special Cake</li>
+          <li>Snacks</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="footer-column">
+        <h4>USEFUL LINKS</h4>
+        <ul>
+          <li>T&amp;C</li>
+          <li>Booking</li>
+          <li>Cancellation</li>
+          <li>Privacy Policy</li>
+          <li>Return / Refunds</li>
+          <li>Payments</li>
+        </ul>
+      </div>
+
+      <!-- Contact Us -->
+      <div class="footer-column contact-info">
+        <h4>CONTACT US</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Manek Ratna<br>
+        3rd Floor, Block No. 304, Ryna Arcade, Zakeria Road, Malad (West),<br>
+        Maharashtra, Mumbai, Pincode : 400064</p>
+        <p><i class="fa-solid fa-phone"></i> +91 8879438031</p>
+        <p><i class="fa-solid fa-envelope"></i> info@cakeshop.com</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2021-2025 www.Cakeshop.Com All Rights Reserved.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function changeQty(btn, delta) {
+      let qtySpan = btn.parentElement.querySelector('.qty');
+      let qty = parseInt(qtySpan.textContent);
+      qty = Math.max(1, qty + delta);
+      qtySpan.textContent = qty;
+      updateSubtotal();
+    }
+
+    function removeItem(el) {
+      el.closest('.cart-item').remove();
+      updateSubtotal();
+    }
+
+    function removeAll() {
+      document.querySelectorAll('.cart-item').forEach(item => item.remove());
+      updateSubtotal();
+    }
+
+    function updateSubtotal() {
+      let subtotal = 0;
+      document.querySelectorAll('.cart-item').forEach(item => {
+        let price = parseInt(item.querySelector('.item-actions p').textContent.replace('Rs.', '').trim());
+        let qty = parseInt(item.querySelector('.qty').textContent);
+        subtotal += price * qty;
+      });
+      document.getElementById('subtotal').textContent = subtotal;
+    }
+  </script>
+
+</body>
+</html>

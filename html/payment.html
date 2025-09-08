@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/index.css">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    Welcome To Our Shop. Kindly Note, Currently We Delivery To All Location!. Thank You For Your Love And Support.
+  </div>
+
+  <header>
+    <!-- Logo -->
+    <div class="logo">
+      <img src="../cake-shop/logo.png" alt="Logo">
+    </div>
+
+    <!-- Hamburger for mobile -->
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+      ☰
+    </button>
+
+    <!-- Navigation -->
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">PRODUCTS</a></li>
+        <li><a href="about.html">ABOUT US</a></li>
+        <li><a href="cake.html">SPECIAL CAKES</a></li>
+        <li><a href="snacks.html">SNACKS</a></li>
+        <li><a href="contact.html">CONTACT US</a></li>
+      </ul>
+    </nav>
+
+    <!-- Search + Icons -->
+    <div class="search-box">
+      <input type="text" placeholder="Search">
+      <div class="icons">
+        <a href="login.html"><i class="fa-solid fa-user"></i></a>
+        <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+      </div>
+    </div>
+  </header><hr>
+
+  <section class="contact-section">
+    <div class="contact-header">
+      <h2>Contact Us</h2>
+      <div class="divider"></div>
+
+      <section class="checkout-section">
+    <form class="checkout-form">
+
+      <h4>Contact</h4>
+      <input type="text" placeholder="Email Or Phone Number" required>
+
+      <h4>Delivery</h4>
+      <select required>
+        <option value="">Country/Region</option>
+        <option>India</option>
+        <option>USA</option>
+        <option>UK</option>
+      </select>
+
+      <div class="row">
+        <input type="text" placeholder="First Name" required>
+        <input type="text" placeholder="Last Name" required>
+      </div>
+
+      <input type="text" placeholder="Address" required>
+      <input type="text" placeholder="Appartment">
+
+      <div class="row">
+        <input type="text" placeholder="City" required>
+        <input type="text" placeholder="State" required>
+        <input type="text" placeholder="Pin" required>
+      </div>
+
+      <input type="text" placeholder="Phone" required>
+
+      <h4>Shipping Address</h4>
+      <input type="text" placeholder="Enter Your Shipping Address To View Available Shipping Method">
+
+      <h4>Payment</h4>
+      <h6 class="secure-note">All Transactions Are Secure And Encrypted.</h6>
+
+      <div class="payment-box">
+    <label class="payment-option">
+      <input type="radio" name="payment" checked>
+      <span class="custom-radio"></span>
+      <span class="payment-text">Phonepay Payment Gateway (Gpay, Cards & Netbanking)</span>
+      <span class="payment-logos">
+        <img src="../cake-shop/upi.png" alt="UPI">
+        <img src="../cake-shop/visa.png" alt="Visa">
+        <img src="../cake-shop/rupay.png" alt="RuPay" width="80px">
+      </span>
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="payment">
+      <span class="custom-radio"></span>
+      <span class="payment-text">Netbanking/UPI Payment</span>
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="payment">
+      <span class="custom-radio"></span>
+      <span class="payment-text">Credit/Debit</span>
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="payment">
+      <span class="custom-radio"></span>
+      <span class="payment-text">Cash On Delivery</span>
+    </label>
+  </div>
+
+      <button onclick="alert('Payment Successful!')" type="submit" class="pay-btn">Pay Now</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      
+      <!-- Logo -->
+      <div class="footer-logo">
+        <img src="../cake-shop/logo.png" alt="Cherry Cake Logo">
+      </div>
+
+      <!-- Online Shopping -->
+      <div class="footer-column">
+        <h4>ONLINE SHOPPING</h4>
+        <ul>
+          <li>Home</li>
+          <li>Products</li>
+          <li>About Us</li>
+          <li>Special Cake</li>
+          <li>Snacks</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+
+      <!-- Useful Links -->
+      <div class="footer-column">
+        <h4>USEFUL LINKS</h4>
+        <ul>
+          <li>T&amp;C</li>
+          <li>Booking</li>
+          <li>Cancellation</li>
+          <li>Privacy Policy</li>
+          <li>Return / Refunds</li>
+          <li>Payments</li>
+        </ul>
+      </div>
+
+      <!-- Contact Us -->
+      <div class="footer-column contact-info">
+        <h4>CONTACT US</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Manek Ratna<br>
+        3rd Floor, Block No. 304, Ryna Arcade, Zakeria Road, Malad (West),<br>
+        Maharashtra, Mumbai, Pincode : 400064</p>
+        <p><i class="fa-solid fa-phone"></i> +91 8879438031</p>
+        <p><i class="fa-solid fa-envelope"></i> info@cakeshop.com</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2021-2025 www.Cakeshop.Com All Rights Reserved.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Make selected payment option active
+    const options = document.querySelectorAll(".payment-option");
+    options.forEach(opt => {
+      opt.addEventListener("click", () => {
+        options.forEach(o => o.classList.remove("active"));
+        opt.classList.add("active");
+        opt.querySelector("input").checked = true;
+      });
+    });
+  </script>
+
+</body>
+</html>
